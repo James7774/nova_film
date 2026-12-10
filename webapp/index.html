@@ -8,20 +8,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0b101d;
-            --bg-secondary: #131b2e;
-            --bg-card: #182238;
-            --bg-card-hover: #1f2b45;
-            --accent: #2aabee;
-            --accent-deep: #0088cc;
-            --accent-soft: rgba(42, 171, 238, 0.16);
-            --accent-glow: rgba(42, 171, 238, 0.28);
+            --bg-primary: #070b14;
+            --bg-secondary: #101726;
+            --bg-card: rgba(22, 31, 51, 0.78);
+            --bg-card-hover: rgba(30, 42, 68, 0.92);
+            --accent: #38bdf8;
+            --accent-deep: #0284c7;
+            --accent-violet: #6366f1;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --accent-glow: rgba(56, 189, 248, 0.28);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
             --border: rgba(255, 255, 255, 0.08);
             --favorite: #ff4757;
-            --radius: 16px;
+            --radius: 18px;
             --safe-bottom: env(safe-area-inset-bottom, 0px);
             --nav-height: 64px;
             --success: #10b981;
@@ -50,17 +51,21 @@
             height: 100vh;
             height: 100dvh;
             position: relative;
+            background:
+                radial-gradient(circle at 15% -5%, rgba(56, 189, 248, 0.14), transparent 45%),
+                radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.12), transparent 42%),
+                var(--bg-primary);
         }
 
         /* ===== HEADER ===== */
         .header {
-            padding: 14px 16px 10px;
+            padding: 14px 16px 12px;
             flex-shrink: 0;
-            background: rgba(11, 16, 29, 0.88);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-            z-index: 10;
+            background: rgba(7, 11, 20, 0.72);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 20;
         }
 
         .header-top {
@@ -77,15 +82,16 @@
         }
 
         .logo-badge {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-violet));
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 14px var(--accent-glow);
+            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
             flex-shrink: 0;
+            position: relative;
         }
 
         .logo-icon {
@@ -95,53 +101,81 @@
         }
 
         .header-title {
-            font-size: 19px;
+            font-size: 20px;
             font-weight: 800;
-            color: var(--text-primary);
-            letter-spacing: -0.4px;
+            background: linear-gradient(135deg, #ffffff 30%, #bae6fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
         }
 
         .movie-count-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-size: 11.5px;
             font-weight: 600;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 5px 10px;
+            color: #bae6fd;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 6px 11px;
             border-radius: 999px;
-            border: 1px solid rgba(42, 171, 238, 0.22);
+            border: 1px solid rgba(56, 189, 248, 0.2);
             white-space: nowrap;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+            animation: pulseDot 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
         }
 
         /* ===== SEARCH ===== */
         .search-wrapper {
             position: relative;
             margin-top: 12px;
-            transition: all 0.2s ease;
+            max-height: 54px;
+            opacity: 1;
+            overflow: hidden;
+            transition: max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin-top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.2s ease;
         }
 
         .search-wrapper.hidden {
-            display: none;
+            max-height: 0;
+            margin-top: 0;
+            opacity: 0;
+            pointer-events: none;
         }
 
         .search-icon {
             position: absolute;
-            left: 13px;
+            left: 14px;
             top: 50%;
             transform: translateY(-50%);
             width: 16px;
             height: 16px;
             color: var(--text-muted);
             pointer-events: none;
+            transition: color 0.2s ease;
         }
 
         .search-input {
             width: 100%;
-            padding: 11px 36px 11px 40px;
-            border-radius: 12px;
+            padding: 11px 38px 11px 41px;
+            border-radius: 13px;
             border: 1px solid var(--border);
-            background: var(--bg-secondary);
+            background: rgba(16, 23, 38, 0.9);
             color: var(--text-primary);
-            font-size: 14px;
+            font-size: 13.5px;
             font-family: inherit;
             outline: none;
             transition: all 0.2s ease;
@@ -152,71 +186,117 @@
         }
 
         .search-input:focus {
-            border-color: var(--accent);
-            background: var(--bg-card);
-            box-shadow: 0 0 0 3px rgba(42, 171, 238, 0.12);
+            border-color: rgba(56, 189, 248, 0.5);
+            background: rgba(22, 31, 51, 0.95);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+        }
+
+        .search-input:focus ~ .search-icon,
+        .search-wrapper:focus-within .search-icon {
+            color: var(--accent);
         }
 
         .search-clear {
             position: absolute;
             right: 10px;
             top: 50%;
-            transform: translateY(-50%);
+            transform: translateY(-50%) scale(0.8);
             width: 22px;
             height: 22px;
             border-radius: 50%;
             border: none;
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-secondary);
-            display: none;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+            display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.18s ease;
         }
 
         .search-clear.visible {
-            display: flex;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(-50%) scale(1);
         }
 
-        /* ===== CONTENT AREA ===== */
-        .main-content {
+        /* ===== HORIZONTAL SLIDING VIEWPORT ===== */
+        .viewport {
             flex: 1;
-            overflow-y: auto;
-            padding: 12px 14px calc(var(--nav-height) + 34px + var(--safe-bottom));
-            -webkit-overflow-scrolling: touch;
+            overflow: hidden;
             position: relative;
         }
 
-        .list-container {
-            display: none;
-            flex-direction: column;
-            gap: 10px;
-            animation: fadeIn 0.22s ease;
+        .pages-track {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
         }
 
-        .list-container.active {
+        .page-pane {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 12px 14px calc(var(--nav-height) + 34px + var(--safe-bottom));
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .list-stack {
             display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         /* ===== MOVIE CARD ===== */
         .movie-card {
             background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 12px 13px;
+            padding: 11px 12px;
             display: flex;
             align-items: center;
             gap: 12px;
-            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+            transition: transform 0.16s ease, background 0.16s ease, border-color 0.2s ease;
             cursor: pointer;
+            animation: cardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
         }
 
         .movie-card:active {
-            transform: scale(0.985);
+            transform: scale(0.98);
             background: var(--bg-card-hover);
-            border-color: rgba(42, 171, 238, 0.25);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .movie-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.2));
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--accent);
+        }
+
+        .movie-thumb svg {
+            width: 20px;
+            height: 20px;
         }
 
         .movie-info {
@@ -228,7 +308,7 @@
             font-size: 14px;
             font-weight: 600;
             color: var(--text-primary);
-            line-height: 1.35;
+            line-height: 1.32;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -240,47 +320,48 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
         }
 
         .code-pill {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 3px 8px;
-            border-radius: 6px;
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.13);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            padding: 2.5px 8px;
+            border-radius: 7px;
         }
 
         .meta-item {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             font-size: 11px;
             color: var(--text-muted);
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .meta-icon {
-            width: 12px;
-            height: 12px;
+            width: 11px;
+            height: 11px;
         }
 
         /* ===== ACTION BUTTONS ===== */
         .card-actions {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             flex-shrink: 0;
         }
 
         .fav-btn {
             width: 38px;
             height: 38px;
-            border-radius: 11px;
+            border-radius: 12px;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--border);
             display: flex;
@@ -288,46 +369,58 @@
             justify-content: center;
             color: var(--text-muted);
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: all 0.2s ease;
         }
 
         .fav-btn svg {
             width: 18px;
             height: 18px;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .fav-btn.active {
             color: var(--favorite);
             background: rgba(255, 71, 87, 0.14);
-            border-color: rgba(255, 71, 87, 0.3);
+            border-color: rgba(255, 71, 87, 0.32);
         }
 
         .fav-btn.active svg {
             fill: var(--favorite);
             stroke: var(--favorite);
+            animation: heartPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(0.75); }
+            50% { transform: scale(1.28); }
+            100% { transform: scale(1); }
         }
 
         .get-btn {
             height: 38px;
-            padding: 0 14px;
-            border-radius: 11px;
+            padding: 0 13px;
+            border-radius: 12px;
             background: linear-gradient(135deg, var(--accent), var(--accent-deep));
             color: #fff;
             border: none;
             font-size: 11.5px;
             font-weight: 700;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
             display: flex;
             align-items: center;
             gap: 5px;
             cursor: pointer;
-            box-shadow: 0 4px 12px var(--accent-glow);
-            transition: transform 0.15s ease, opacity 0.15s ease;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.32);
+            transition: transform 0.15s ease, background 0.25s ease, box-shadow 0.25s ease;
         }
 
         .get-btn:active {
-            transform: scale(0.95);
-            opacity: 0.9;
+            transform: scale(0.93);
+        }
+
+        .get-btn.copied {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
         }
 
         .get-btn svg {
@@ -335,7 +428,7 @@
             height: 13px;
         }
 
-        /* ===== FLOATING PILL BOTTOM NAV ===== */
+        /* ===== FLOATING PILL BOTTOM NAV WITH SLIDING INDICATOR ===== */
         .bottom-nav-wrap {
             position: fixed;
             bottom: calc(12px + var(--safe-bottom));
@@ -349,22 +442,38 @@
 
         .bottom-nav {
             pointer-events: auto;
+            position: relative;
             width: 100%;
             max-width: 440px;
             height: var(--nav-height);
             padding: 5px;
             border-radius: 999px;
-            background: rgba(22, 30, 48, 0.88);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.25);
+            background: rgba(16, 23, 38, 0.84);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
             display: flex;
             align-items: center;
-            gap: 4px;
+        }
+
+        .nav-indicator {
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            left: 0;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.18));
+            border: 1px solid rgba(56, 189, 248, 0.26);
+            box-shadow: 0 2px 14px rgba(56, 189, 248, 0.16);
+            transition: transform 0.38s cubic-bezier(0.32, 1.25, 0.62, 1), width 0.3s ease;
+            z-index: 0;
+            pointer-events: none;
         }
 
         .nav-item {
+            position: relative;
+            z-index: 1;
             flex: 1;
             height: 100%;
             border-radius: 999px;
@@ -378,39 +487,39 @@
             font-weight: 600;
             cursor: pointer;
             user-select: none;
-            transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition: color 0.22s ease, transform 0.15s ease;
         }
 
         .nav-item:active {
-            transform: scale(0.96);
+            transform: scale(0.95);
         }
 
         .nav-icon-circle {
             width: 26px;
             height: 26px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.09);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.22s ease;
+            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .nav-icon {
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
             color: var(--text-secondary);
             transition: color 0.22s ease;
         }
 
         .nav-item.active {
-            background: rgba(42, 171, 238, 0.16);
-            color: #4dc0ff;
+            color: #7dd3fc;
         }
 
         .nav-item.active .nav-icon-circle {
-            background: var(--accent-deep);
-            box-shadow: 0 2px 10px rgba(0, 136, 204, 0.45);
+            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+            transform: scale(1.06);
+            box-shadow: 0 3px 12px rgba(2, 132, 199, 0.5);
         }
 
         .nav-item.active .nav-icon {
@@ -435,32 +544,46 @@
             text-align: center;
             gap: 10px;
             color: var(--text-secondary);
+            animation: fadeIn 0.3s ease;
         }
 
-        .empty-state svg {
-            width: 48px;
-            height: 48px;
+        .empty-state-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .empty-state-icon svg {
+            width: 30px;
+            height: 30px;
             color: var(--text-muted);
-            opacity: 0.45;
         }
 
         .empty-state-title {
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-primary);
         }
 
         .empty-state-sub {
             font-size: 13px;
             color: var(--text-muted);
+            max-width: 240px;
+            line-height: 1.45;
         }
 
         .skeleton-card {
             height: 68px;
             border-radius: var(--radius);
-            background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+            background: linear-gradient(90deg, rgba(22, 31, 51, 0.6) 25%, rgba(35, 48, 78, 0.75) 50%, rgba(22, 31, 51, 0.6) 75%);
             background-size: 200% 100%;
-            animation: shimmer 1.3s infinite;
+            animation: shimmer 1.2s infinite;
         }
 
         @keyframes shimmer {
@@ -468,14 +591,20 @@
             100% { background-position: -200% 0; }
         }
 
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
         /* ===== TOAST ===== */
         .toast {
             position: fixed;
             bottom: calc(var(--nav-height) + 24px + var(--safe-bottom));
             left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: rgba(19, 27, 46, 0.96);
-            border: 1px solid rgba(42, 171, 238, 0.35);
+            transform: translateX(-50%) translateY(18px) scale(0.95);
+            background: rgba(16, 23, 38, 0.96);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.35);
             color: #fff;
             padding: 10px 18px;
             border-radius: 999px;
@@ -486,7 +615,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
             white-space: nowrap;
             opacity: 0;
             visibility: hidden;
@@ -494,14 +623,9 @@
         }
 
         .toast.show {
-            transform: translateX(-50%) translateY(0);
+            transform: translateX(-50%) translateY(0) scale(1);
             opacity: 1;
             visibility: visible;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         /* ===== ADMIN PANEL STYLES ===== */
@@ -514,6 +638,7 @@
 
         .admin-card {
             background: var(--bg-card);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 16px;
@@ -550,30 +675,32 @@
         }
 
         .admin-input {
-            background: var(--bg-secondary);
+            background: rgba(16, 23, 38, 0.9);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 11px;
             padding: 10px 12px;
             color: var(--text-primary);
             font-size: 13.5px;
             font-family: inherit;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .admin-input:focus {
             border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
         }
 
         .admin-btn {
             background: linear-gradient(135deg, var(--accent), var(--accent-deep));
             color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: 11px;
             padding: 12px;
             font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
             transition: opacity 0.2s, transform 0.15s;
         }
 
@@ -590,14 +717,14 @@
 
         .stat-item {
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 13px;
             padding: 14px 10px;
             text-align: center;
         }
 
         .stat-value {
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 800;
             color: var(--text-primary);
         }
@@ -652,84 +779,93 @@
                     </div>
                     <span class="header-title" id="pageTitle">Nova Film</span>
                 </div>
-                <span class="movie-count-badge" id="movieCountBadge">...</span>
+                <span class="movie-count-badge">
+                    <span class="live-dot"></span>
+                    <span id="movieCountBadge">...</span>
+                </span>
             </div>
             <div class="search-wrapper" id="searchWrapper">
+                <input class="search-input" type="text" id="searchInput" placeholder="Kino nomi yoki kodini yozing..." autocomplete="off">
                 <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                     <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
                 </svg>
-                <input class="search-input" type="text" id="searchInput" placeholder="Kino nomi yoki kodini yozing..." autocomplete="off">
                 <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="Tozalash">×</button>
             </div>
         </div>
 
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Asosiy ro'yxat -->
-            <div id="homeList" class="list-container active">
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-            </div>
-
-            <!-- Sevimlilar ro'yxati -->
-            <div id="favsList" class="list-container">
-                <div id="emptyFavs" class="empty-state" style="display:none;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z"/>
-                    </svg>
-                    <div class="empty-state-title">Sevimlilar ro‘yxati bo‘sh</div>
-                    <div class="empty-state-sub">Yoqtirgan kinolaringizdagi yurakcha tugmasini bosing</div>
+        <!-- Horizontal Sliding Viewport -->
+        <div class="viewport" id="viewport">
+            <div class="pages-track" id="pagesTrack">
+                <!-- Page 0: Asosiy -->
+                <div class="page-pane">
+                    <div id="homeList" class="list-stack">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
                 </div>
-                <div id="favsContent" style="display:flex; flex-direction:column; gap:10px;"></div>
-            </div>
 
-            <!-- Admin Panel (faqat adminlar uchun) -->
-            <div id="adminList" class="list-container">
-                <div class="admin-section">
-                    <div class="admin-card">
-                        <div class="admin-card-title">
-                            <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="M18 17l-6-6-4 4-5-5"/></svg>
-                            Statistika
+                <!-- Page 1: Sevimlilar -->
+                <div class="page-pane">
+                    <div id="emptyFavs" class="empty-state" style="display:none;">
+                        <div class="empty-state-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z"/>
+                            </svg>
                         </div>
-                        <div class="stats-grid">
-                            <div class="stat-item">
-                                <div class="stat-value" id="statTotalUsers">...</div>
-                                <div class="stat-label">Foydalanuvchilar</div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-value" id="statTotalMovies">...</div>
-                                <div class="stat-label">Kinolar</div>
-                            </div>
-                        </div>
+                        <div class="empty-state-title">Sevimlilar ro‘yxati bo‘sh</div>
+                        <div class="empty-state-sub">Yoqtirgan kinolaringizdagi yurakcha tugmasini bosing</div>
                     </div>
+                    <div id="favsContent" class="list-stack"></div>
+                </div>
 
-                    <div class="admin-card">
-                        <div class="admin-card-title">
-                            <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-                            Kino Qo‘shish
-                        </div>
-                        <div class="admin-form">
-                            <div class="form-group">
-                                <label class="form-label">Kino Kodi</label>
-                                <input type="text" id="addMovieCode" class="admin-input" placeholder="Masalan: 123">
+                <!-- Page 2: Admin Panel (faqat adminlar uchun) -->
+                <div class="page-pane" id="adminPane" style="display:none;">
+                    <div class="admin-section">
+                        <div class="admin-card">
+                            <div class="admin-card-title">
+                                <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="M18 17l-6-6-4 4-5-5"/></svg>
+                                Statistika
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Kino Nomi</label>
-                                <input type="text" id="addMovieTitle" class="admin-input" placeholder="Masalan: Forsaj 10">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="statTotalUsers">...</div>
+                                    <div class="stat-label">Foydalanuvchilar</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="statTotalMovies">...</div>
+                                    <div class="stat-label">Kinolar</div>
+                                </div>
                             </div>
-                            <button class="admin-btn" onclick="addMovie()">Qo‘shish</button>
                         </div>
-                    </div>
 
-                    <div class="admin-card">
-                        <div class="admin-card-title">
-                            <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                            Kinolar Boshqaruvi
+                        <div class="admin-card">
+                            <div class="admin-card-title">
+                                <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                                Kino Qo‘shish
+                            </div>
+                            <div class="admin-form">
+                                <div class="form-group">
+                                    <label class="form-label">Kino Kodi</label>
+                                    <input type="text" id="addMovieCode" class="admin-input" placeholder="Masalan: 123">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Kino Nomi</label>
+                                    <input type="text" id="addMovieTitle" class="admin-input" placeholder="Masalan: Forsaj 10">
+                                </div>
+                                <button class="admin-btn" onclick="addMovie()">Qo‘shish</button>
+                            </div>
                         </div>
-                        <input type="text" id="adminSearchInput" class="admin-input" placeholder="Ro‘yxatdan qidirish..." style="width:100%; margin-bottom:10px;" oninput="renderAdminMovies()">
-                        <div id="adminMoviesList"></div>
+
+                        <div class="admin-card">
+                            <div class="admin-card-title">
+                                <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                                Kinolar Boshqaruvi
+                            </div>
+                            <input type="text" id="adminSearchInput" class="admin-input" placeholder="Ro‘yxatdan qidirish..." style="width:100%; margin-bottom:10px;" oninput="renderAdminMovies()">
+                            <div id="adminMoviesList"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -737,7 +873,8 @@
 
         <!-- Floating Pill Bottom Navigation -->
         <div class="bottom-nav-wrap">
-            <nav class="bottom-nav">
+            <nav class="bottom-nav" id="bottomNav">
+                <div class="nav-indicator" id="navIndicator"></div>
                 <div class="nav-item active" id="navHome" onclick="switchTab('home')">
                     <div class="nav-icon-circle">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -778,16 +915,18 @@
         } catch (e) {}
 
         const homeList = document.getElementById('homeList');
-        const favsList = document.getElementById('favsList');
-        const adminList = document.getElementById('adminList');
         const favsContent = document.getElementById('favsContent');
         const emptyFavs = document.getElementById('emptyFavs');
+        const adminPane = document.getElementById('adminPane');
+        const pagesTrack = document.getElementById('pagesTrack');
+        const viewport = document.getElementById('viewport');
         const searchInput = document.getElementById('searchInput');
         const searchWrapper = document.getElementById('searchWrapper');
         const searchClear = document.getElementById('searchClear');
         const pageTitle = document.getElementById('pageTitle');
         const movieCountBadge = document.getElementById('movieCountBadge');
         const navAdmin = document.getElementById('navAdmin');
+        const navIndicator = document.getElementById('navIndicator');
         const adminMoviesList = document.getElementById('adminMoviesList');
 
         let allMovies = [];
@@ -797,16 +936,29 @@
         let toastTimer = null;
         const userId = tg.initDataUnsafe?.user?.id;
 
-        const filmIcon = `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M2 16h20M8 4v16M16 4v16"/></svg>`;
-        const codeIcon = `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`;
+        const tabOrder = { home: 0, favs: 1, admin: 2 };
+
+        const thumbIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>`;
+        const filmIcon = `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M2 16h20"/></svg>`;
+        const codeIcon = `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`;
         const copyIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`;
+        const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
         const heartIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`;
+
+        function updateNavIndicator() {
+            const activeEl = document.querySelector('.nav-item.active');
+            if (!activeEl || !navIndicator) return;
+            navIndicator.style.width = `${activeEl.offsetWidth}px`;
+            navIndicator.style.transform = `translateX(${activeEl.offsetLeft}px)`;
+        }
 
         async function fetchMovies() {
             try {
                 const response = await fetch('/api/movies');
                 allMovies = await response.json();
-                movieCountBadge.textContent = `${allMovies.length} ta kino`;
+                if (currentTab === 'home') {
+                    movieCountBadge.textContent = `${allMovies.length} ta kino`;
+                }
                 renderAll();
             } catch (error) {
                 console.error("Fetch error:", error);
@@ -830,31 +982,50 @@
             document.getElementById('navFavs').classList.toggle('active', tab === 'favs');
             document.getElementById('navAdmin').classList.toggle('active', tab === 'admin');
 
+            updateNavIndicator();
+
+            // Slide pages track horizontally
+            const idx = tabOrder[tab] ?? 0;
+            pagesTrack.style.transform = `translateX(-${idx * 100}%)`;
+
             if (tab === 'favs') {
                 pageTitle.textContent = "Sevimlilar";
                 searchWrapper.classList.add('hidden');
-                homeList.classList.remove('active');
-                adminList.classList.remove('active');
-                favsList.classList.add('active');
                 movieCountBadge.textContent = `${favorites.length} ta saqlangan`;
                 renderFavs();
             } else if (tab === 'admin') {
                 pageTitle.textContent = "Admin Panel";
                 searchWrapper.classList.add('hidden');
-                homeList.classList.remove('active');
-                favsList.classList.remove('active');
-                adminList.classList.add('active');
                 movieCountBadge.textContent = "Boshqaruv";
                 loadAdminData();
             } else {
                 pageTitle.textContent = "Nova Film";
                 searchWrapper.classList.remove('hidden');
-                favsList.classList.remove('active');
-                adminList.classList.remove('active');
-                homeList.classList.add('active');
                 movieCountBadge.textContent = `${allMovies.length} ta kino`;
             }
         }
+
+        // Touch swipe gesture to slide between tabs
+        let touchStartX = 0;
+        let touchStartY = 0;
+        viewport.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+
+            const availableTabs = isAdmin ? ['home', 'favs', 'admin'] : ['home', 'favs'];
+            const currIdx = availableTabs.indexOf(currentTab);
+            if (dx < 0 && currIdx < availableTabs.length - 1) {
+                switchTab(availableTabs[currIdx + 1]);
+            } else if (dx > 0 && currIdx > 0) {
+                switchTab(availableTabs[currIdx - 1]);
+            }
+        }, { passive: true });
 
         async function checkAdmin() {
             if (!userId) return;
@@ -864,6 +1035,8 @@
                 if (data.is_admin) {
                     isAdmin = true;
                     navAdmin.classList.add('visible');
+                    adminPane.style.display = 'block';
+                    requestAnimationFrame(updateNavIndicator);
                 }
             } catch (e) {
                 console.error("Admin check failed", e);
@@ -984,7 +1157,7 @@
             localStorage.setItem('fav_movies', JSON.stringify(favorites));
         }
 
-        async function sendCode(code) {
+        async function sendCode(code, btnEl) {
             const text = String(code);
             let copied = false;
             try {
@@ -1007,6 +1180,15 @@
                 } catch (e) {}
             }
 
+            if (btnEl) {
+                btnEl.classList.add('copied');
+                btnEl.innerHTML = `${checkIcon} OLINDI`;
+                setTimeout(() => {
+                    btnEl.classList.remove('copied');
+                    btnEl.innerHTML = `${copyIcon} OLISH`;
+                }, 1100);
+            }
+
             if (copied) {
                 showToast(`Kod nusxalandi: ${text} ✅`);
                 try { tg.HapticFeedback?.notificationOccurred?.('success'); } catch (e) {}
@@ -1023,15 +1205,19 @@
             toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
         }
 
-        function createCard(movie) {
+        function createCard(movie, index = 0) {
             const isFav = favorites.includes(movie.code.toString());
             const card = document.createElement('div');
             card.className = 'movie-card';
+            if (index < 12) {
+                card.style.animationDelay = `${index * 0.03}s`;
+            }
             card.innerHTML = `
+                <div class="movie-thumb">${thumbIcon}</div>
                 <div class="movie-info">
                     <div class="movie-title">${movie.title}</div>
                     <div class="movie-meta">
-                        <span class="code-pill">${codeIcon} Kod: ${movie.code}</span>
+                        <span class="code-pill">${codeIcon} #${movie.code}</span>
                         <span class="meta-item">${filmIcon} HD</span>
                     </div>
                 </div>
@@ -1039,12 +1225,12 @@
                     <div class="fav-btn ${isFav ? 'active' : ''}" data-code="${movie.code}" onclick="event.stopPropagation(); toggleFavorite('${movie.code}', this)">
                         ${heartIcon}
                     </div>
-                    <button class="get-btn" onclick="event.stopPropagation(); sendCode('${movie.code}')">
+                    <button class="get-btn" onclick="event.stopPropagation(); sendCode('${movie.code}', this)">
                         ${copyIcon} OLISH
                     </button>
                 </div>
             `;
-            card.onclick = () => sendCode(movie.code);
+            card.onclick = () => sendCode(movie.code, card.querySelector('.get-btn'));
             return card;
         }
 
@@ -1067,17 +1253,19 @@
             if (moviesToShow.length === 0) {
                 homeList.innerHTML = `
                     <div class="empty-state">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                            <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
-                        </svg>
+                        <div class="empty-state-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                        </div>
                         <div class="empty-state-title">Kino topilmadi</div>
                         <div class="empty-state-sub">Boshqa nom yoki kod bilan qidirib ko‘ring</div>
                     </div>`;
                 return;
             }
 
-            moviesToShow.forEach(movie => {
-                homeList.appendChild(createCard(movie));
+            moviesToShow.forEach((movie, idx) => {
+                homeList.appendChild(createCard(movie, idx));
             });
         }
 
@@ -1089,13 +1277,16 @@
                 emptyFavs.style.display = 'flex';
             } else {
                 emptyFavs.style.display = 'none';
-                favMovies.forEach(movie => {
-                    favsContent.appendChild(createCard(movie));
+                favMovies.forEach((movie, idx) => {
+                    favsContent.appendChild(createCard(movie, idx));
                 });
             }
         }
 
+        window.addEventListener('resize', updateNavIndicator);
         searchInput.addEventListener('input', renderAll);
+
+        requestAnimationFrame(updateNavIndicator);
         fetchMovies();
         checkAdmin();
     </script>
