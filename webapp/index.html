@@ -5,24 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Nova Film</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0e1a;
-            --bg-secondary: #111827;
-            --bg-card: #1a2035;
-            --bg-card-hover: #1f2847;
-            --accent: #625df5;
-            --accent-light: #818cf8;
-            --accent-glow: rgba(98, 93, 245, 0.25);
-            --text-primary: #f1f5f9;
+            --bg-primary: #0b101d;
+            --bg-secondary: #131b2e;
+            --bg-card: #182238;
+            --bg-card-hover: #1f2b45;
+            --accent: #2aabee;
+            --accent-deep: #0088cc;
+            --accent-soft: rgba(42, 171, 238, 0.16);
+            --accent-glow: rgba(42, 171, 238, 0.28);
+            --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
-            --border: rgba(255, 255, 255, 0.06);
-            --favorite: #ff3b30;
-            --radius: 14px;
+            --border: rgba(255, 255, 255, 0.08);
+            --favorite: #ff4757;
+            --radius: 16px;
             --safe-bottom: env(safe-area-inset-bottom, 0px);
-            --nav-height: 58px;
+            --nav-height: 64px;
             --success: #10b981;
             --danger: #ef4444;
         }
@@ -39,10 +40,7 @@
             height: 100%;
             overflow: hidden;
             background: var(--bg-primary);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text-primary);
         }
 
@@ -56,10 +54,12 @@
 
         /* ===== HEADER ===== */
         .header {
-            padding: 12px 16px 8px;
+            padding: 14px 16px 10px;
             flex-shrink: 0;
-            background: linear-gradient(to bottom, var(--bg-primary), rgba(10, 14, 26, 0.8));
-            backdrop-filter: blur(15px);
+            background: rgba(11, 16, 29, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
             z-index: 10;
         }
 
@@ -67,38 +67,65 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 12px;
+            gap: 10px;
         }
 
         .header-title-container {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+        }
+
+        .logo-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px var(--accent-glow);
+            flex-shrink: 0;
         }
 
         .logo-icon {
-            width: 24px;
-            height: 24px;
-            color: var(--accent-light);
+            width: 18px;
+            height: 18px;
+            color: #fff;
         }
 
         .header-title {
             font-size: 19px;
             font-weight: 800;
-            background: linear-gradient(135deg, #fff, var(--accent-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            letter-spacing: -0.4px;
+        }
+
+        .movie-count-badge {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(42, 171, 238, 0.22);
+            white-space: nowrap;
         }
 
         /* ===== SEARCH ===== */
         .search-wrapper {
             position: relative;
+            margin-top: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .search-wrapper.hidden {
+            display: none;
         }
 
         .search-icon {
             position: absolute;
-            left: 12px;
+            left: 13px;
             top: 50%;
             transform: translateY(-50%);
             width: 16px;
@@ -109,26 +136,55 @@
 
         .search-input {
             width: 100%;
-            padding: 10px 14px 10px 38px;
-            border-radius: 10px;
+            padding: 11px 36px 11px 40px;
+            border-radius: 12px;
             border: 1px solid var(--border);
             background: var(--bg-secondary);
             color: var(--text-primary);
-            font-size: 13.5px;
+            font-size: 14px;
+            font-family: inherit;
             outline: none;
             transition: all 0.2s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
         }
 
         .search-input:focus {
             border-color: var(--accent);
             background: var(--bg-card);
+            box-shadow: 0 0 0 3px rgba(42, 171, 238, 0.12);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        .search-clear.visible {
+            display: flex;
         }
 
         /* ===== CONTENT AREA ===== */
         .main-content {
             flex: 1;
             overflow-y: auto;
-            padding: 4px 14px calc(var(--nav-height) + 15px + var(--safe-bottom));
+            padding: 12px 14px calc(var(--nav-height) + 34px + var(--safe-bottom));
             -webkit-overflow-scrolling: touch;
             position: relative;
         }
@@ -136,8 +192,8 @@
         .list-container {
             display: none;
             flex-direction: column;
-            gap: 8px;
-            animation: fadeIn 0.3s ease;
+            gap: 10px;
+            animation: fadeIn 0.22s ease;
         }
 
         .list-container.active {
@@ -149,16 +205,18 @@
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 12px;
+            padding: 12px 13px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            transition: all 0.15s ease;
+            gap: 12px;
+            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+            cursor: pointer;
         }
 
         .movie-card:active {
             transform: scale(0.985);
             background: var(--bg-card-hover);
+            border-color: rgba(42, 171, 238, 0.25);
         }
 
         .movie-info {
@@ -167,7 +225,7 @@
         }
 
         .movie-title {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-primary);
             line-height: 1.35;
@@ -175,40 +233,54 @@
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            margin-bottom: 3px;
+            margin-bottom: 6px;
         }
 
         .movie-meta {
             display: flex;
             align-items: center;
-            gap: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .code-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 3px 8px;
+            border-radius: 6px;
         }
 
         .meta-item {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 3px;
+            gap: 4px;
             font-size: 11px;
             color: var(--text-muted);
             font-weight: 500;
         }
 
         .meta-icon {
-            width: 11px;
-            height: 11px;
+            width: 12px;
+            height: 12px;
         }
 
         /* ===== ACTION BUTTONS ===== */
         .card-actions {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
         .fav-btn {
             width: 38px;
             height: 38px;
-            border-radius: 10px;
+            border-radius: 11px;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--border);
             display: flex;
@@ -226,8 +298,8 @@
 
         .fav-btn.active {
             color: var(--favorite);
-            background: rgba(255, 59, 48, 0.12);
-            border-color: rgba(255, 59, 48, 0.25);
+            background: rgba(255, 71, 87, 0.14);
+            border-color: rgba(255, 71, 87, 0.3);
         }
 
         .fav-btn.active svg {
@@ -235,110 +307,186 @@
             stroke: var(--favorite);
         }
 
-        /* DAXSHAT OLISH BUTTON */
         .get-btn {
             height: 38px;
-            padding: 0 16px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #625df5, #4f46e5);
+            padding: 0 14px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
             color: #fff;
             border: none;
-            font-size: 11px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
             display: flex;
             align-items: center;
-            gap: 6px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 15px var(--accent-glow);
-            transition: all 0.2s ease;
-        }
-
-        .get-btn::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
-            opacity: 0;
-            transition: opacity 0.3s;
+            gap: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--accent-glow);
+            transition: transform 0.15s ease, opacity 0.15s ease;
         }
 
         .get-btn:active {
             transform: scale(0.95);
-            box-shadow: 0 2px 8px var(--accent-glow);
+            opacity: 0.9;
         }
 
         .get-btn svg {
-            width: 14px;
-            height: 14px;
-            filter: drop-shadow(0 0 2px rgba(255,255,255,0.5));
+            width: 13px;
+            height: 13px;
         }
 
-        /* ===== BOTTOM NAV ===== */
-        .bottom-nav {
+        /* ===== FLOATING PILL BOTTOM NAV ===== */
+        .bottom-nav-wrap {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: calc(var(--nav-height) + var(--safe-bottom));
-            background: rgba(17, 24, 39, 0.9);
-            backdrop-filter: blur(25px);
-            border-top: 1px solid var(--border);
-            display: flex;
-            padding: 0 25px var(--safe-bottom);
+            bottom: calc(12px + var(--safe-bottom));
+            left: 14px;
+            right: 14px;
             z-index: 100;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .bottom-nav {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 440px;
+            height: var(--nav-height);
+            padding: 5px;
+            border-radius: 999px;
+            background: rgba(22, 30, 48, 0.88);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .nav-item {
             flex: 1;
+            height: 100%;
+            border-radius: 999px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 3px;
-            color: var(--text-muted);
-            font-size: 10px;
+            color: var(--text-secondary);
+            font-size: 11px;
             font-weight: 600;
-            transition: all 0.25s ease;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
-        .nav-item.active {
-            color: var(--accent-light);
+        .nav-item:active {
+            transform: scale(0.96);
+        }
+
+        .nav-icon-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.22s ease;
         }
 
         .nav-icon {
-            width: 22px;
-            height: 22px;
-            transition: transform 0.2s ease;
+            width: 15px;
+            height: 15px;
+            color: var(--text-secondary);
+            transition: color 0.22s ease;
+        }
+
+        .nav-item.active {
+            background: rgba(42, 171, 238, 0.16);
+            color: #4dc0ff;
+        }
+
+        .nav-item.active .nav-icon-circle {
+            background: var(--accent-deep);
+            box-shadow: 0 2px 10px rgba(0, 136, 204, 0.45);
         }
 
         .nav-item.active .nav-icon {
-            transform: translateY(-1px);
+            color: #ffffff;
         }
 
+        #navAdmin {
+            display: none;
+        }
+
+        #navAdmin.visible {
+            display: flex;
+        }
+
+        /* ===== EMPTY & LOADING STATES ===== */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 64px 24px;
+            text-align: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state svg {
+            width: 48px;
+            height: 48px;
+            color: var(--text-muted);
+            opacity: 0.45;
+        }
+
+        .empty-state-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .empty-state-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .skeleton-card {
+            height: 68px;
+            border-radius: var(--radius);
+            background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ===== TOAST ===== */
         .toast {
             position: fixed;
-            bottom: calc(var(--nav-height) + 15px + var(--safe-bottom));
+            bottom: calc(var(--nav-height) + 24px + var(--safe-bottom));
             left: 50%;
-            transform: translateX(-50%) translateY(30px);
-            background: rgba(30, 41, 59, 1);
-            border: 1px solid var(--border);
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(19, 27, 46, 0.96);
+            border: 1px solid rgba(42, 171, 238, 0.35);
             color: #fff;
-            padding: 9px 18px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
             z-index: 1000;
-            transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
             display: flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
             white-space: nowrap;
             opacity: 0;
             visibility: hidden;
@@ -352,16 +500,16 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* ===== ADMIN PANEL STYLES ===== */
         .admin-section {
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            padding-bottom: 20px;
+            gap: 14px;
+            padding-bottom: 10px;
         }
 
         .admin-card {
@@ -375,7 +523,7 @@
             font-size: 14px;
             font-weight: 700;
             margin-bottom: 12px;
-            color: var(--accent-light);
+            color: var(--accent);
             display: flex;
             align-items: center;
             gap: 8px;
@@ -390,13 +538,13 @@
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
 
         .form-label {
             font-size: 11px;
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -404,10 +552,11 @@
         .admin-input {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 10px 12px;
             color: var(--text-primary);
-            font-size: 13px;
+            font-size: 13.5px;
+            font-family: inherit;
             outline: none;
             transition: border-color 0.2s;
         }
@@ -417,19 +566,20 @@
         }
 
         .admin-btn {
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 12px;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
-            transition: opacity 0.2s;
+            transition: opacity 0.2s, transform 0.15s;
         }
 
         .admin-btn:active {
-            opacity: 0.8;
+            opacity: 0.9;
+            transform: scale(0.98);
         }
 
         .stats-grid {
@@ -440,27 +590,29 @@
 
         .stat-item {
             background: rgba(255, 255, 255, 0.03);
-            border-radius: 10px;
-            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 14px 10px;
             text-align: center;
         }
 
         .stat-value {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 800;
             color: var(--text-primary);
         }
 
         .stat-label {
-            font-size: 10px;
+            font-size: 11px;
             color: var(--text-muted);
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
         .movie-manage-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             padding: 10px 0;
             border-bottom: 1px solid var(--border);
         }
@@ -470,13 +622,19 @@
         }
 
         .delete-btn {
-            background: rgba(239, 68, 68, 0.1);
+            background: rgba(239, 68, 68, 0.12);
             color: var(--danger);
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            border-radius: 6px;
-            padding: 5px 10px;
-            font-size: 11px;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 11.5px;
             font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .delete-btn:active {
+            transform: scale(0.95);
         }
     </style>
 </head>
@@ -486,40 +644,50 @@
         <div class="header" id="appHeader">
             <div class="header-top">
                 <div class="header-title-container">
-                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                        <path d="M22 12s-3 7-10 7-10-7-10-7 3-7 10-7 10 7 10 7z"/><circle cx="12" cy="12" r="3"/>
-                    </svg>
+                    <div class="logo-badge">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="3"/>
+                            <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
                     <span class="header-title" id="pageTitle">Nova Film</span>
                 </div>
+                <span class="movie-count-badge" id="movieCountBadge">...</span>
             </div>
-            <div class="search-wrapper">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <div class="search-wrapper" id="searchWrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                     <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
                 </svg>
-                <input class="search-input" type="text" id="searchInput" placeholder="Kino qidirish..." autocomplete="off">
+                <input class="search-input" type="text" id="searchInput" placeholder="Kino nomi yoki kodini yozing..." autocomplete="off">
+                <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="Tozalash">×</button>
             </div>
         </div>
 
-        <!-- Main Content (Dual List) -->
+        <!-- Main Content -->
         <div class="main-content">
             <!-- Asosiy ro'yxat -->
-            <div id="homeList" class="list-container active"></div>
-            
-            <!-- Sevimlilar ro'yxati -->
-            <div id="favsList" class="list-container">
-                <div id="emptyFavs" style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:70px 30px; text-align:center; gap:12px;">
-                    <svg style="width:50px; height:50px; color:var(--text-muted); opacity:0.3;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z"/>
-                    </svg>
-                    <div style="font-size:14px; color:var(--text-secondary); font-weight:500;">Tanlanganlar bo'sh ✨</div>
-                </div>
-                <div id="favsContent" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="homeList" class="list-container active">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
             </div>
 
-            <!-- Admin Panel -->
+            <!-- Sevimlilar ro'yxati -->
+            <div id="favsList" class="list-container">
+                <div id="emptyFavs" class="empty-state" style="display:none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z"/>
+                    </svg>
+                    <div class="empty-state-title">Sevimlilar ro‘yxati bo‘sh</div>
+                    <div class="empty-state-sub">Yoqtirgan kinolaringizdagi yurakcha tugmasini bosing</div>
+                </div>
+                <div id="favsContent" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <!-- Admin Panel (faqat adminlar uchun) -->
             <div id="adminList" class="list-container">
                 <div class="admin-section">
-                    <!-- Statistika -->
                     <div class="admin-card">
                         <div class="admin-card-title">
                             <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="M18 17l-6-6-4 4-5-5"/></svg>
@@ -537,11 +705,10 @@
                         </div>
                     </div>
 
-                    <!-- Kino Qo'shish -->
                     <div class="admin-card">
                         <div class="admin-card-title">
                             <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-                            Kino Qo'shish
+                            Kino Qo‘shish
                         </div>
                         <div class="admin-form">
                             <div class="form-group">
@@ -552,43 +719,51 @@
                                 <label class="form-label">Kino Nomi</label>
                                 <input type="text" id="addMovieTitle" class="admin-input" placeholder="Masalan: Forsaj 10">
                             </div>
-                            <button class="admin-btn" onclick="addMovie()">Qo'shish</button>
+                            <button class="admin-btn" onclick="addMovie()">Qo‘shish</button>
                         </div>
                     </div>
 
-                    <!-- Boshqarish -->
                     <div class="admin-card">
                         <div class="admin-card-title">
                             <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                             Kinolar Boshqaruvi
                         </div>
+                        <input type="text" id="adminSearchInput" class="admin-input" placeholder="Ro‘yxatdan qidirish..." style="width:100%; margin-bottom:10px;" oninput="renderAdminMovies()">
                         <div id="adminMoviesList"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Bottom Navigation -->
-        <nav class="bottom-nav">
-            <div class="nav-item active" id="navHome" onclick="switchTab('home')">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-                </svg>
-                <span>Asosiy</span>
-            </div>
-            <div class="nav-item" id="navFavs" onclick="switchTab('favs')">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
-                </svg>
-                <span>Sevimlilar</span>
-            </div>
-            <div class="nav-item" id="navAdmin" onclick="switchTab('admin')" style="display: none;">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M12 11c2.209 0 4-1.791 4-4s-1.791-4-4-4-4 1.791-4 4 1.791 4 4 4zM12 13c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/>
-                </svg>
-                <span>Admin</span>
-            </div>
-        </nav>
+        <!-- Floating Pill Bottom Navigation -->
+        <div class="bottom-nav-wrap">
+            <nav class="bottom-nav">
+                <div class="nav-item active" id="navHome" onclick="switchTab('home')">
+                    <div class="nav-icon-circle">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <span>Kinolar</span>
+                </div>
+                <div class="nav-item" id="navFavs" onclick="switchTab('favs')">
+                    <div class="nav-icon-circle">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                        </svg>
+                    </div>
+                    <span>Sevimlilar</span>
+                </div>
+                <div class="nav-item" id="navAdmin" onclick="switchTab('admin')">
+                    <div class="nav-icon-circle">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/>
+                        </svg>
+                    </div>
+                    <span>Admin</span>
+                </div>
+            </nav>
+        </div>
 
         <div class="toast" id="toast">
             <span id="toastText">Kod nusxalandi!</span>
@@ -596,9 +771,11 @@
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        tg.ready();
+        const tg = window.Telegram?.WebApp || {};
+        try {
+            tg.expand?.();
+            tg.ready?.();
+        } catch (e) {}
 
         const homeList = document.getElementById('homeList');
         const favsList = document.getElementById('favsList');
@@ -606,62 +783,76 @@
         const favsContent = document.getElementById('favsContent');
         const emptyFavs = document.getElementById('emptyFavs');
         const searchInput = document.getElementById('searchInput');
+        const searchWrapper = document.getElementById('searchWrapper');
+        const searchClear = document.getElementById('searchClear');
         const pageTitle = document.getElementById('pageTitle');
+        const movieCountBadge = document.getElementById('movieCountBadge');
         const navAdmin = document.getElementById('navAdmin');
         const adminMoviesList = document.getElementById('adminMoviesList');
-        
+
         let allMovies = [];
         let favorites = JSON.parse(localStorage.getItem('fav_movies') || '[]');
         let currentTab = 'home';
         let isAdmin = false;
+        let toastTimer = null;
         const userId = tg.initDataUnsafe?.user?.id;
 
         const filmIcon = `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M2 16h20M8 4v16M16 4v16"/></svg>`;
-        const codeIcon = `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`;
-        const sendIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>`;
-        const heartIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`;
+        const codeIcon = `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`;
+        const copyIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`;
+        const heartIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`;
 
         async function fetchMovies() {
             try {
                 const response = await fetch('/api/movies');
                 allMovies = await response.json();
+                movieCountBadge.textContent = `${allMovies.length} ta kino`;
                 renderAll();
             } catch (error) {
                 console.error("Fetch error:", error);
+                movieCountBadge.textContent = "Xatolik";
+                homeList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-title">Yuklab bo‘lmadi</div>
+                        <div class="empty-state-sub">Sahifani yangilab ko‘ring</div>
+                    </div>`;
             }
         }
 
         function switchTab(tab) {
+            if (tab === 'admin' && !isAdmin) return;
             if (currentTab === tab) return;
             currentTab = tab;
-            
+
+            try { tg.HapticFeedback?.selectionChanged?.(); } catch (e) {}
+
             document.getElementById('navHome').classList.toggle('active', tab === 'home');
             document.getElementById('navFavs').classList.toggle('active', tab === 'favs');
             document.getElementById('navAdmin').classList.toggle('active', tab === 'admin');
-            
+
             if (tab === 'favs') {
                 pageTitle.textContent = "Sevimlilar";
-                document.querySelector('.search-wrapper').style.opacity = "0";
-                document.querySelector('.search-wrapper').style.pointerEvents = "none";
+                searchWrapper.classList.add('hidden');
                 homeList.classList.remove('active');
                 adminList.classList.remove('active');
                 favsList.classList.add('active');
+                movieCountBadge.textContent = `${favorites.length} ta saqlangan`;
                 renderFavs();
             } else if (tab === 'admin') {
                 pageTitle.textContent = "Admin Panel";
-                document.querySelector('.search-wrapper').style.opacity = "0";
-                document.querySelector('.search-wrapper').style.pointerEvents = "none";
+                searchWrapper.classList.add('hidden');
                 homeList.classList.remove('active');
                 favsList.classList.remove('active');
                 adminList.classList.add('active');
+                movieCountBadge.textContent = "Boshqaruv";
                 loadAdminData();
             } else {
                 pageTitle.textContent = "Nova Film";
-                document.querySelector('.search-wrapper').style.opacity = "1";
-                document.querySelector('.search-wrapper').style.pointerEvents = "auto";
+                searchWrapper.classList.remove('hidden');
                 favsList.classList.remove('active');
                 adminList.classList.remove('active');
                 homeList.classList.add('active');
+                movieCountBadge.textContent = `${allMovies.length} ta kino`;
             }
         }
 
@@ -672,7 +863,7 @@
                 const data = await res.json();
                 if (data.is_admin) {
                     isAdmin = true;
-                    navAdmin.style.display = 'flex';
+                    navAdmin.classList.add('visible');
                 }
             } catch (e) {
                 console.error("Admin check failed", e);
@@ -681,36 +872,45 @@
 
         async function loadAdminData() {
             if (!isAdmin) return;
-            
-            // Load stats
             try {
                 const res = await fetch(`/api/stats?id=${userId}`);
                 const data = await res.json();
                 document.getElementById('statTotalUsers').textContent = data.total_users;
                 document.getElementById('statTotalMovies').textContent = data.total_videos;
             } catch (e) {}
+            renderAdminMovies();
+        }
 
-            // Render movie management list
+        function renderAdminMovies() {
+            const q = (document.getElementById('adminSearchInput')?.value || '').toLowerCase().trim();
+            const list = q
+                ? allMovies.filter(m => m.title.toLowerCase().includes(q) || m.code.toString().includes(q))
+                : allMovies;
+
             adminMoviesList.innerHTML = '';
-            allMovies.forEach(movie => {
+            if (list.length === 0) {
+                adminMoviesList.innerHTML = `<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:13px;">Kino topilmadi</div>`;
+                return;
+            }
+            list.forEach(movie => {
                 const item = document.createElement('div');
                 item.className = 'movie-manage-item';
                 item.innerHTML = `
-                    <div style="font-size:12px; font-weight:600;">
-                        ${movie.title} <span style="color:var(--text-muted); font-weight:400;">(${movie.code})</span>
+                    <div style="font-size:12.5px; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis;">
+                        ${movie.title} <span style="color:var(--accent); font-weight:700;">#${movie.code}</span>
                     </div>
-                    <button class="delete-btn" onclick="deleteMovie('${movie.code}')">O'chirish</button>
+                    <button class="delete-btn" onclick="deleteMovie('${movie.code}')">O‘chirish</button>
                 `;
                 adminMoviesList.appendChild(item);
             });
         }
 
         async function addMovie() {
-            const code = document.getElementById('addMovieCode').value;
-            const title = document.getElementById('addMovieTitle').value;
-            
+            const code = document.getElementById('addMovieCode').value.trim();
+            const title = document.getElementById('addMovieTitle').value.trim();
+
             if (!code || !title) {
-                tg.showAlert("Barcha maydonlarni to'ldiring!");
+                tg.showAlert ? tg.showAlert("Barcha maydonlarni to‘ldiring!") : alert("Barcha maydonlarni to‘ldiring!");
                 return;
             }
 
@@ -722,21 +922,29 @@
                 });
                 const data = await res.json();
                 if (data.success) {
-                    showToast("Kino qo'shildi! ✅");
+                    showToast("Kino qo‘shildi! ✅");
                     document.getElementById('addMovieCode').value = '';
                     document.getElementById('addMovieTitle').value = '';
-                    fetchMovies(); // Reload list
-                    setTimeout(loadAdminData, 500);
+                    await fetchMovies();
+                    loadAdminData();
                 } else {
-                    tg.showAlert(data.error || "Xatolik yuz berdi");
+                    tg.showAlert ? tg.showAlert(data.error || "Xatolik yuz berdi") : alert(data.error || "Xatolik yuz berdi");
                 }
             } catch (e) {
-                tg.showAlert("Xatolik yuz berdi");
+                tg.showAlert ? tg.showAlert("Xatolik yuz berdi") : alert("Xatolik yuz berdi");
             }
         }
 
         async function deleteMovie(code) {
-            if (!confirm(`Haqiqatan ham ${code} kodli kinoni o'chirmoqchimisiz?`)) return;
+            const msg = `Haqiqatan ham ${code} kodli kinoni o‘chirmoqchimisiz?`;
+            const proceed = await new Promise(resolve => {
+                if (tg.showConfirm) {
+                    tg.showConfirm(msg, resolve);
+                } else {
+                    resolve(confirm(msg));
+                }
+            });
+            if (!proceed) return;
 
             try {
                 const res = await fetch('/api/delete_movie', {
@@ -746,12 +954,12 @@
                 });
                 const data = await res.json();
                 if (data.success) {
-                    showToast("Kino o'chirildi! 🗑");
-                    fetchMovies(); // Reload list
-                    setTimeout(loadAdminData, 500);
+                    showToast("Kino o‘chirildi! 🗑");
+                    await fetchMovies();
+                    loadAdminData();
                 }
             } catch (e) {
-                tg.showAlert("Xatolik yuz berdi");
+                tg.showAlert ? tg.showAlert("Xatolik yuz berdi") : alert("Xatolik yuz berdi");
             }
         }
 
@@ -760,15 +968,16 @@
             if (index > -1) {
                 favorites.splice(index, 1);
                 if (btnElement) btnElement.classList.remove('active');
-                if (currentTab === 'favs') renderFavs();
-                // Update corresponding button in home list if it exists
+                if (currentTab === 'favs') {
+                    renderFavs();
+                    movieCountBadge.textContent = `${favorites.length} ta saqlangan`;
+                }
                 const mainBtn = homeList.querySelector(`.fav-btn[data-code="${id}"]`);
                 if (mainBtn) mainBtn.classList.remove('active');
             } else {
                 favorites.push(id);
                 if (btnElement) btnElement.classList.add('active');
-                tg.HapticFeedback.impactOccurred('medium');
-                // Update corresponding button in home list if it exists
+                try { tg.HapticFeedback?.impactOccurred?.('medium'); } catch (e) {}
                 const mainBtn = homeList.querySelector(`.fav-btn[data-code="${id}"]`);
                 if (mainBtn) mainBtn.classList.add('active');
             }
@@ -776,12 +985,33 @@
         }
 
         async function sendCode(code) {
+            const text = String(code);
+            let copied = false;
             try {
-                await navigator.clipboard.writeText(code);
-                showToast('Kod nusxalandi! ✍️ ( ' + code + ' )');
-                tg.HapticFeedback.notificationOccurred('success');
-            } catch (err) {
-                showToast('Xatolik yuz berdi');
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    copied = true;
+                }
+            } catch (e) {}
+
+            if (!copied) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch (e) {}
+            }
+
+            if (copied) {
+                showToast(`Kod nusxalandi: ${text} ✅`);
+                try { tg.HapticFeedback?.notificationOccurred?.('success'); } catch (e) {}
+            } else {
+                showToast(`Kino kodi: ${text}`);
             }
         }
 
@@ -789,7 +1019,8 @@
             const toast = document.getElementById('toast');
             document.getElementById('toastText').textContent = text;
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 1500);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
         }
 
         function createCard(movie) {
@@ -800,8 +1031,8 @@
                 <div class="movie-info">
                     <div class="movie-title">${movie.title}</div>
                     <div class="movie-meta">
-                        <span class="meta-item">${filmIcon} HD 1080p</span>
-                        <span class="meta-item">${codeIcon} Kod: ${movie.code}</span>
+                        <span class="code-pill">${codeIcon} Kod: ${movie.code}</span>
+                        <span class="meta-item">${filmIcon} HD</span>
                     </div>
                 </div>
                 <div class="card-actions">
@@ -809,7 +1040,7 @@
                         ${heartIcon}
                     </div>
                     <button class="get-btn" onclick="event.stopPropagation(); sendCode('${movie.code}')">
-                        ${sendIcon} OLISH
+                        ${copyIcon} OLISH
                     </button>
                 </div>
             `;
@@ -817,11 +1048,34 @@
             return card;
         }
 
+        function clearSearch() {
+            searchInput.value = '';
+            searchClear.classList.remove('visible');
+            renderAll();
+            searchInput.focus();
+        }
+
         function renderAll() {
             homeList.innerHTML = '';
             const query = searchInput.value.toLowerCase().trim();
-            const moviesToShow = query ? allMovies.filter(m => m.title.toLowerCase().includes(query) || m.code.toString().includes(query)) : allMovies;
-            
+            searchClear.classList.toggle('visible', query.length > 0);
+
+            const moviesToShow = query
+                ? allMovies.filter(m => m.title.toLowerCase().includes(query) || m.code.toString().includes(query))
+                : allMovies;
+
+            if (moviesToShow.length === 0) {
+                homeList.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+                        </svg>
+                        <div class="empty-state-title">Kino topilmadi</div>
+                        <div class="empty-state-sub">Boshqa nom yoki kod bilan qidirib ko‘ring</div>
+                    </div>`;
+                return;
+            }
+
             moviesToShow.forEach(movie => {
                 homeList.appendChild(createCard(movie));
             });
@@ -830,7 +1084,7 @@
         function renderFavs() {
             favsContent.innerHTML = '';
             const favMovies = allMovies.filter(m => favorites.includes(m.code.toString()));
-            
+
             if (favMovies.length === 0) {
                 emptyFavs.style.display = 'flex';
             } else {
