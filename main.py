@@ -107,7 +107,7 @@ async def main():
     
     # Set Menu Button (Web App)
     from aiogram.types import WebAppInfo, MenuButtonWebApp
-    webapp_url = os.getenv("WEBAPP_URL", "https://vaqtinchalik-url.uz") # Replace with your real URL
+    webapp_url = os.getenv("WEBAPP_URL") or os.getenv("RENDER_EXTERNAL_URL") or "https://nova-film-cq4t.onrender.com"
     try:
         await bot.set_chat_menu_button(
             menu_button=MenuButtonWebApp(text="Kino kodlari", web_app=WebAppInfo(url=webapp_url))
